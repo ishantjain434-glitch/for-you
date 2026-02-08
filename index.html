@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <title>Ek Sawal ❤️</title>
+  <style>
+    body {
+      font-family: Arial;
+      text-align: center;
+      margin-top: 100px;
+      background: #ffe6ea;
+    }
+    button {
+      padding: 12px 25px;
+      font-size: 18px;
+      margin: 20px;
+      cursor: pointer;
+    }
+    #no {
+      position: absolute;
+    }
+  </style>
+</head>
+<body>
+
+<h1 id="question">Tum mujhe maaf karogi? 🥺</h1>
+
+<button onclick="yesClick()">Yes ❤️</button>
+<button id="no" onclick="noClick()">No 😒</button>
+
+<script>
+let noCount = 0;
+
+function yesClick() {
+  document.body.innerHTML = `
+    <h1>😍 Dekha! Main jaanta tha tum mujhe bahut pyar karti ho ❤️</h1>
+  `;
+}
+
+function noClick() {
+  noCount++;
+
+  if (noCount === 1) {
+    document.getElementById("question").innerText =
+      "Pakka soch lo… ek baar aur 🥹";
+  } 
+  else if (noCount === 2) {
+    document.getElementById("question").innerText =
+      "Dobara aana chahiye… 💔";
+  }
+
+  // No button bhagta rahe
+  const btn = document.getElementById("no");
+  const x = Math.random() * (window.innerWidth - 100);
+  const y = Math.random() * (window.innerHeight - 50);
+  btn.style.left = x + "px";
+  btn.style.top = y + "px";
+}
+</script>
+
+</body>
+</html>
